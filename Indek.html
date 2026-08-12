@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Ikuti Arus Argumenmu — Latihan Teks Argumentasi Kelas XI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#02010A;
+    --deep:#04052E;
+    --violet:#3D2C8D;
+    --lavender:#916BBF;
+    --ink:#F1EDFA;
+    --ink-muted:#B6ADD1;
+    --gold:#E8C170;
+    --rose:#D08A93;
+    --glass:rgba(8,7,36,0.56);
+    --glass-border:rgba(145,107,191,0.32);
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0; height:100%;}
+
+  /* Anti-copy: block text selection everywhere except inside the essay
+     textarea and name/class/code inputs, where students still need to
+     select and edit their own typed answers normally. Also disables
+     iOS Safari's long-press "Copy" callout bubble on non-input text. */
+  *{
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+  }
+  button, .opt, input, textarea, select{
+    touch-action:manipulation;
+  }
+  input, textarea{
+    -webkit-user-select:text;
+    -moz-user-select:text;
+    -ms-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+    font-size:16px; /* keeps iOS Safari from auto-zooming on focus */
+  }
+  img{ -webkit-user-drag:none; user-drag:none; pointer-events:none; }
+
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    font-family:'Manrope',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--void);
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+
+  canvas#silk{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    display:block;
+    pointer-events:none;
+  }
+
+  .wrap{
+    min-height:100vh;
+    min-height:100dvh;
+    min-height:calc(var(--app-height, 100vh));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 18px;
+    padding-top:calc(32px + env(safe-area-inset-top));
+    padding-bottom:calc(32px + env(safe-area-inset-bottom));
+    padding-left:calc(18px + env(safe-area-inset-left));
+    padding-right:calc(18px + env(safe-area-inset-right));
+  }
+
+  .card{
+    width:100%;
+    max-width:660px;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    backdrop-filter:blur(22px) saturate(140%);
+    -webkit-backdrop-filter:blur(22px) saturate(140%);
+    box-shadow:0 40px 90px -30px rgba(2,1,10,0.85), inset 0 1px 0 rgba(255,255,255,0.05);
+    padding:44px 40px;
+    animation:rise 0.7s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  @media (max-width:640px){
+    .card{padding:30px 22px; border-radius:18px;}
+  }
+
+  .eyebrow{
+    font-size:11.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--lavender);
+    font-weight:700;
+    margin:0 0 14px;
+  }
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(28px,5vw,40px);
+    line-height:1.12;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+
+  p.lead{
+    font-size:15.5px;
+    line-height:1.6;
+    color:var(--ink-muted);
+    margin:0 0 30px;
+    max-width:50ch;
+  }
+
+  /* --- structure preview (signature element) --- */
+  .flow{
+    display:flex;
+    align-items:center;
+    gap:0;
+    margin:0 0 34px;
+  }
+  .flow-node{
+    flex:1;
+    text-align:center;
+    padding:14px 6px;
+  }
+  .flow-node .num{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:19px;
+    color:var(--gold);
+    display:block;
+  }
+  .flow-node .label{
+    font-size:11.5px;
+    letter-spacing:0.03em;
+    color:var(--ink-muted);
+    display:block;
+    margin-top:4px;
+    line-height:1.3;
+  }
+  .flow-line{
+    flex:0 0 34px;
+    height:2px;
+    margin-top:-18px;
+    background:linear-gradient(90deg, var(--violet), var(--lavender), var(--gold));
+    background-size:200% 100%;
+    animation:flow-move 4s linear infinite;
+    opacity:0.75;
+  }
+  @keyframes flow-move{
+    0%{background-position:0% 0%;}
+    100%{background-position:200% 0%;}
+  }
+
+  #start-form, #teacher-gate-form{display:flex; flex-direction:column; gap:16px;}
+  label{
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+    margin-bottom:6px;
+    display:block;
+  }
+  input[type="text"]{
+    width:100%;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--glass-border);
+    border-radius:12px;
+    padding:13px 15px;
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  input[type="text"]::placeholder{color:rgba(182,173,209,0.5);}
+  input[type="text"]:focus{
+    border-color:var(--lavender);
+    background:rgba(255,255,255,0.07);
+  }
+  input[type="text"]:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  .field-row{display:flex; gap:14px;}
+  .field-row > div{flex:1;}
+
+  button{
+    font-family:'Manrope',sans-serif;
+    cursor:pointer;
+  }
+  button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+
+  .btn-primary{
+    margin-top:8px;
+    background:linear-gradient(120deg, var(--violet), var(--lavender));
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:15px 22px;
+    font-size:15.5px;
+    font-weight:700;
+    letter-spacing:0.01em;
+    transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    box-shadow:0 12px 28px -12px rgba(61,44,141,0.7);
+  }
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 16px 34px -12px rgba(145,107,191,0.55);}
+  .btn-primary:disabled{opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none;}
+
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--glass-border);
+    color:var(--ink);
+    border-radius:14px;
+    padding:14px 22px;
+    font-size:14.5px;
+    font-weight:600;
+    transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{border-color:var(--lavender); background:rgba(255,255,255,0.04);}
+
+  .error-msg{color:var(--rose); font-size:13px; margin:-6px 0 0; min-height:16px;}
+
+  /* --- screens --- */
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  /* --- quiz screen --- */
+  .quiz-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px;}
+  .quiz-top .eyebrow{margin:0;}
+  .quiz-count{font-size:12.5px; color:var(--ink-muted); font-weight:700;}
+
+  .progress-track{
+    width:100%;
+    height:4px;
+    background:rgba(255,255,255,0.08);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:28px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--violet), var(--lavender), var(--gold));
+    border-radius:4px;
+    transition:width .5s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .question-text{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(19px,3.2vw,23px);
+    line-height:1.4;
+    margin:0 0 24px;
+  }
+
+  .options{display:flex; flex-direction:column; gap:11px; margin-bottom:26px;}
+  .opt{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+    text-align:left;
+    width:100%;
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--glass-border);
+    border-radius:13px;
+    padding:13px 15px;
+    color:var(--ink);
+    font-size:14.5px;
+    line-height:1.5;
+    transition:border-color .16s, background .16s, transform .1s;
+  }
+  .opt:hover{border-color:var(--lavender); background:rgba(255,255,255,0.055);}
+  .opt .badge{
+    flex:0 0 26px;
+    height:26px;
+    border-radius:8px;
+    border:1px solid var(--glass-border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:700; color:var(--ink-muted);
+    transition:background .16s, color .16s, border-color .16s;
+  }
+  .opt.selected{
+    border-color:var(--gold);
+    background:rgba(232,193,112,0.10);
+  }
+  .opt.selected .badge{
+    background:var(--gold);
+    color:#241703;
+    border-color:var(--gold);
+  }
+
+  .quiz-actions{display:flex; justify-content:flex-end;}
+
+  /* --- result screen --- */
+  .score-block{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .score-num{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:clamp(52px,10vw,72px);
+    color:var(--gold);
+    line-height:1;
+  }
+  .score-predicate{
+    font-size:14.5px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    text-transform:uppercase;
+    color:var(--ink-muted);
+  }
+  .score-sub{font-size:13.5px; color:var(--ink-muted); margin:2px 0 26px;}
+
+  .stats-row{
+    display:flex;
+    gap:12px;
+    margin-bottom:30px;
+  }
+  .stat-box{
+    flex:1;
+    background:rgba(255,255,255,0.035);
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    padding:14px 16px;
+  }
+  .stat-box .stat-label{font-size:11px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-muted); font-weight:700; margin-bottom:6px;}
+  .stat-box .stat-value{font-family:'Fraunces',serif; font-weight:600; font-size:24px; color:var(--ink);}
+
+  .section-title{
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--lavender);
+    margin:0 0 14px;
+  }
+
+  .recent-list{list-style:none; margin:0 0 30px; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .recent-list li{
+    display:flex; justify-content:space-between; gap:10px;
+    font-size:13.5px;
+    color:var(--ink-muted);
+    padding:9px 12px;
+    background:rgba(255,255,255,0.03);
+    border-radius:10px;
+  }
+  .recent-list li span.nm{color:var(--ink); font-weight:600;}
+  .recent-list li span.sc{color:var(--gold); font-weight:700; font-family:'Fraunces',serif;}
+
+  .review-item{
+    border-left:3px solid var(--glass-border);
+    padding:4px 0 4px 16px;
+    margin-bottom:18px;
+  }
+  .review-item.correct{border-left-color:#9FC9A6;}
+  .review-item.incorrect{border-left-color:var(--rose);}
+  .review-q{font-size:14.5px; font-weight:700; margin:0 0 8px; line-height:1.4;}
+  .review-q .qi{color:var(--lavender); margin-right:6px;}
+  .review-ans{font-size:13.5px; margin:0 0 5px; line-height:1.5;}
+  .review-ans .tag{font-weight:700; margin-right:5px;}
+  .review-ans.your-correct .tag{color:#9FC9A6;}
+  .review-ans.your-wrong .tag{color:var(--rose);}
+  .review-ans.correct-answer .tag{color:#9FC9A6;}
+  .review-explain{
+    font-size:13.5px;
+    color:var(--ink-muted);
+    line-height:1.6;
+    margin:8px 0 0;
+    padding:10px 12px;
+    background:rgba(255,255,255,0.03);
+    border-radius:10px;
+  }
+
+  .result-actions{display:flex; gap:12px; margin-top:8px; flex-wrap:wrap;}
+
+  .storage-note{font-size:12px; color:var(--ink-muted); opacity:0.75; margin-top:22px; line-height:1.5;}
+
+  .teacher-link{
+    display:block;
+    margin:22px auto 0;
+    background:none;
+    border:none;
+    color:var(--ink-muted);
+    font-size:12.5px;
+    text-decoration:underline;
+    text-underline-offset:3px;
+    text-decoration-color:rgba(182,173,209,0.4);
+    padding:4px;
+  }
+  .teacher-link:hover{color:var(--lavender);}
+
+  .dash-controls{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .dash-controls select{
+    flex:1;
+    min-width:140px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--glass-border);
+    border-radius:10px;
+    padding:10px 12px;
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:13px;
+  }
+  .dash-controls select:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  .dash-table-wrap{
+    max-height:420px;
+    overflow-y:auto;
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    margin-bottom:24px;
+  }
+  table.dash-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  .dash-table thead th{
+    position:sticky; top:0;
+    background:rgba(4,4,30,0.92);
+    text-align:left;
+    padding:11px 14px;
+    font-size:11px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--lavender);
+    font-weight:700;
+    border-bottom:1px solid var(--glass-border);
+  }
+  .dash-table tbody td{
+    padding:10px 14px;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    color:var(--ink);
+  }
+  .dash-table tbody tr:last-child td{border-bottom:none;}
+  .dash-table tbody tr:hover{background:rgba(255,255,255,0.03);}
+  .dash-table td.score-cell{font-family:'Fraunces',serif; font-weight:700; color:var(--gold);}
+  .dash-table td.predicate-cell{color:var(--ink-muted); font-size:12.5px;}
+
+  .essay-textarea{
+    width:100%;
+    min-height:220px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    padding:16px 17px;
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-size:16px;
+    line-height:1.7;
+    resize:vertical;
+    outline:none;
+    transition:border-color .2s, background .2s;
+  }
+  .essay-textarea::placeholder{color:rgba(182,173,209,0.5);}
+  .essay-textarea:focus{border-color:var(--lavender); background:rgba(255,255,255,0.065);}
+  .essay-textarea:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  .essay-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12.5px;
+    color:var(--ink-muted);
+    margin:9px 0 22px;
+  }
+
+  .essay-recap{
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:13.5px;
+    line-height:1.75;
+    color:var(--ink);
+    white-space:pre-wrap;
+    margin-bottom:30px;
+  }
+
+  .essay-toggle-btn{
+    background:transparent;
+    border:1px solid var(--glass-border);
+    color:var(--lavender);
+    border-radius:8px;
+    padding:6px 11px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .essay-toggle-btn:hover{border-color:var(--lavender);}
+  .dash-essay-row td{
+    background:rgba(255,255,255,0.02);
+    white-space:pre-wrap;
+    line-height:1.7;
+    font-size:13px;
+    color:var(--ink-muted);
+    padding:14px 18px !important;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .progress-fill, .flow-line{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="silk"></canvas>
+
+<div class="wrap">
+  <div class="card" id="card">
+
+    <!-- START SCREEN -->
+    <section class="screen active" id="screen-start">
+      <p class="eyebrow">Latihan Mandiri · Teks Argumentasi · Kelas XI</p>
+      <h1>Ikuti arus argumenmu</h1>
+      <p class="lead">20 soal pilihan ganda menguji pemahamanmu tentang struktur, ciri kebahasaan, dan pola pengembangan teks argumentasi — lengkap dengan pembahasan dan rata-rata kelas di akhir.</p>
+
+      <div class="flow" aria-hidden="true">
+        <div class="flow-node"><span class="num">01</span><span class="label">Tesis</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="num">02</span><span class="label">Argumentasi</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-node"><span class="num">03</span><span class="label">Penegasan Ulang</span></div>
+      </div>
+
+      <div id="start-form">
+        <div class="field-row">
+          <div>
+            <label for="input-name">Nama</label>
+            <input type="text" id="input-name" placeholder="Tulis namamu" autocomplete="off" enterkeyhint="next">
+          </div>
+          <div>
+            <label for="input-class">Kelas</label>
+            <input type="text" id="input-class" placeholder="Contoh: XI-2" autocomplete="off" enterkeyhint="go">
+          </div>
+        </div>
+        <p class="error-msg" id="start-error"></p>
+        <button type="button" class="btn-primary" id="btn-start-submit">Mulai Latihan →</button>
+      </div>
+
+      <button type="button" class="teacher-link" id="btn-teacher-link">Guru? Lihat rekap nilai siswa →</button>
+    </section>
+
+    <!-- TEACHER GATE -->
+    <section class="screen" id="screen-teacher-gate">
+      <p class="eyebrow">Akses Guru</p>
+      <h1 style="font-size:clamp(24px,4.4vw,32px);">Rekap nilai siswa</h1>
+      <p class="lead">Masukkan kode akses guru untuk melihat nilai setiap siswa yang telah mengerjakan latihan ini.</p>
+      <div id="teacher-gate-form">
+        <div>
+          <label for="input-teacher-code">Kode Akses</label>
+          <input type="text" id="input-teacher-code" placeholder="Kode akses guru" autocomplete="off" enterkeyhint="go">
+        </div>
+        <p class="error-msg" id="teacher-gate-error"></p>
+        <div style="display:flex; gap:12px; margin-top:8px;">
+          <button type="button" class="btn-primary" id="btn-teacher-submit">Masuk →</button>
+          <button type="button" class="btn-ghost" id="btn-teacher-back">Kembali</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section class="screen" id="screen-teacher-dash">
+      <div class="quiz-top">
+        <p class="eyebrow">Rekap Nilai Siswa</p>
+        <button type="button" class="btn-ghost" id="btn-dash-refresh" style="padding:8px 14px; font-size:12.5px;">↻ Muat Ulang</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Rata-rata Kelas</div>
+          <div class="stat-value" id="dash-average">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Siswa Mengerjakan</div>
+          <div class="stat-value" id="dash-unique">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Pengerjaan</div>
+          <div class="stat-value" id="dash-count">—</div>
+        </div>
+      </div>
+
+      <div class="dash-controls">
+        <select id="dash-filter-kelas" aria-label="Saring berdasarkan kelas">
+          <option value="">Semua kelas</option>
+        </select>
+        <select id="dash-sort" aria-label="Urutkan">
+          <option value="score-desc">Nilai tertinggi</option>
+          <option value="score-asc">Nilai terendah</option>
+          <option value="name-asc">Nama A–Z</option>
+          <option value="time-desc">Terbaru dikerjakan</option>
+        </select>
+      </div>
+
+      <div id="dash-empty" class="score-sub" style="display:none;">Belum ada siswa yang mengerjakan latihan ini.</div>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table" id="dash-table">
+          <thead>
+            <tr><th>Nama</th><th>Kelas</th><th>Nilai</th><th>Predikat</th><th>Waktu</th><th>Esai</th></tr>
+          </thead>
+          <tbody id="dash-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-dash-back">Kembali ke Beranda</button>
+      </div>
+
+      <p class="storage-note">Tabel ini menampilkan setiap kali latihan dikerjakan. Jika seorang siswa mengerjakan lebih dari sekali, semua percobaannya akan tercatat.</p>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-top">
+        <p class="eyebrow">Latihan Teks Argumentasi</p>
+        <span class="quiz-count" id="quiz-count">Soal 1 dari 20</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+      <h2 class="question-text" id="question-text"></h2>
+      <div class="options" id="options-list" role="group" aria-label="Pilihan jawaban"></div>
+
+      <div class="quiz-actions">
+        <button class="btn-primary" id="btn-next" disabled>Lanjut →</button>
+      </div>
+    </section>
+
+    <!-- ESSAY SCREEN -->
+    <section class="screen" id="screen-essay">
+      <div class="quiz-top">
+        <p class="eyebrow">Soal Esai · Bagian Terakhir</p>
+        <span class="quiz-count">Menulis Teks Argumentasi</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+
+      <h2 class="question-text">Tulislah sebuah teks argumentasi singkat (minimal 3 paragraf) dengan struktur lengkap: tesis, argumentasi (minimal dua alasan atau bukti pendukung), dan penegasan ulang pendapat.</h2>
+      <p class="lead" style="margin-bottom:18px;">Pilih salah satu tema berikut atau tentukan temamu sendiri: <em>(a)</em> pentingnya literasi digital bagi pelajar, <em>(b)</em> dampak media sosial terhadap remaja, <em>(c)</em> urgensi pengurangan sampah plastik di sekolah.</p>
+
+      <textarea id="essay-input" class="essay-textarea" placeholder="Tulis teks argumentasimu di sini..." rows="10"></textarea>
+      <div class="essay-meta">
+        <span id="essay-count">0 kata</span>
+        <span id="essay-error" class="error-msg" style="margin:0;"></span>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn-primary" id="btn-submit-essay">Kirim Esai & Lihat Hasil →</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section class="screen" id="screen-result">
+      <p class="eyebrow">Hasil Latihan</p>
+
+      <div class="score-block">
+        <span class="score-num" id="score-num">0</span>
+        <span class="score-predicate" id="score-predicate"></span>
+      </div>
+      <p class="score-sub" id="score-sub"></p>
+      <p class="lead" style="margin-bottom:22px;">Nilai di atas dihitung dari 20 soal pilihan ganda. Esai argumentasimu akan dinilai terpisah oleh gurumu.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-label">Rata-rata Kelas</div>
+          <div class="stat-value" id="stat-average">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Jumlah Pengerjaan</div>
+          <div class="stat-value" id="stat-count">—</div>
+        </div>
+      </div>
+
+      <div id="recent-wrap">
+        <p class="section-title">Pengerjaan Terbaru</p>
+        <ul class="recent-list" id="recent-list"></ul>
+      </div>
+
+      <p class="section-title">Esai Argumentasimu</p>
+      <div class="essay-recap" id="essay-recap"></div>
+
+      <p class="section-title">Pembahasan Tiap Soal</p>
+      <div id="review-list"></div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="btn-restart">Ulangi dari Awal</button>
+      </div>
+
+      <p class="storage-note">Skor, rata-rata kelas, dan esai disimpan bersama untuk seluruh siswa yang mengerjakan latihan ini di perangkat atau tautan yang sama.</p>
+    </section>
+
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   0. iOS Safari real viewport height
+   The address bar shows/hides as the user scrolls, changing
+   the visible height without firing a resize in older Safari.
+   This keeps --app-height (used as a min-height fallback)
+   in sync so the layout doesn't jump or clip content.
+   ========================================================= */
+(function(){
+  function setAppHeight(){
+    document.documentElement.style.setProperty('--app-height', window.innerHeight + 'px');
+  }
+  window.addEventListener('resize', setAppHeight);
+  window.addEventListener('orientationchange', setAppHeight);
+  setAppHeight();
+})();
+</script>
+
+<script>
+/* =========================================================
+   1. "Silk" WebGL shader background
+   Isolated in its own <script> tag: if WebGL is unavailable
+   or throws in a restricted environment, it must not prevent
+   the anti-copy and quiz scripts below from running.
+   ========================================================= */
+(function(){
+  const canvas = document.getElementById('silk');
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+
+  const vertSrc = `
+    attribute vec2 a_position;
+    void main(){
+      gl_Position = vec4(a_position, 0.0, 1.0);
+    }
+  `;
+
+  const fragSrc = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+
+uniform vec3 u_colors[8];
+uniform vec4 u_scene;
+uniform vec4 u_shape;
+uniform vec4 u_surface;
+uniform vec4 u_finish;
+uniform vec4 u_transform;
+uniform vec4 u_space;
+uniform vec4 u_cursor;
+
+#define u_resolution u_scene.xy
+#define u_time u_scene.z
+#define u_colorCount u_scene.w
+#define u_scale u_shape.x
+#define u_intensity u_shape.y
+#define u_paramA u_shape.z
+#define u_warp u_shape.w
+#define u_detail u_surface.x
+#define u_contrast u_surface.y
+#define u_brightness u_surface.z
+#define u_saturation u_surface.w
+#define u_hue u_finish.x
+#define u_vignette u_finish.y
+#define u_blur u_finish.z
+#define u_grain u_finish.w
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+#define u_seed u_transform.x
+#else
+#define u_seed mod(u_transform.x, 31.0)
+#endif
+#define u_rotate u_transform.y
+#define u_drift u_transform.z
+#define u_oklab u_transform.w
+#define u_offset u_space.xy
+#define u_mouse u_space.zw
+#define u_cursorPresence u_cursor.x
+#define u_cursorEffect u_cursor.y
+#define u_cursorStrength u_cursor.z
+#define u_cursorRadius u_cursor.w
+
+float hash21(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+
+float grainHash(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+vec2 hash22(vec2 p) {
+#ifndef GL_FRAGMENT_PRECISION_HIGH
+  p = mod(p, 31.0);
+#endif
+  float n = sin(dot(p, vec2(41.0, 289.0)));
+  return fract(vec2(15731.743, 7892.321) * n);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y);
+}
+
+float fbm(vec2 p) {
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 5; i++) {
+    v += a * noise(p);
+    p = p * 2.03 + vec2(17.0, 9.2);
+    a *= 0.5;
+  }
+  return v;
+}
+
+vec3 srgbToLinear(vec3 c) {
+  return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)),
+    step(0.04045, c));
+}
+vec3 linearToSrgb(vec3 c) {
+  return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(1.0 / 2.4)) - 0.055,
+    step(0.0031308, c));
+}
+vec3 linToOklab(vec3 c) {
+  float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
+  float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
+  float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+  l = pow(max(l, 0.0), 1.0 / 3.0);
+  m = pow(max(m, 0.0), 1.0 / 3.0);
+  s = pow(max(s, 0.0), 1.0 / 3.0);
+  return vec3(
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
+}
+vec3 oklabToLin(vec3 c) {
+  float l = c.x + 0.3963377774 * c.y + 0.2158037573 * c.z;
+  float m = c.x - 0.1055613458 * c.y - 0.0638541728 * c.z;
+  float s = c.x - 0.0894841775 * c.y - 1.2914855480 * c.z;
+  l = l * l * l; m = m * m * m; s = s * s * s;
+  return vec3(
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s);
+}
+vec3 mixColour(vec3 a, vec3 b, float t) {
+  if (u_oklab > 0.5) {
+    vec3 la = linToOklab(srgbToLinear(a));
+    vec3 lb = linToOklab(srgbToLinear(b));
+    return clamp(linearToSrgb(oklabToLin(mix(la, lb, t))), 0.0, 1.0);
+  }
+  return mix(a, b, t);
+}
+
+vec3 palette(float x) {
+  float n = max(u_colorCount - 1.0, 1.0);
+  float f = clamp(x, 0.0, 1.0) * n;
+  vec3 col = u_colors[0];
+  for (int i = 0; i < 7; i++) {
+    if (float(i) < n)
+      col = mixColour(col, u_colors[i + 1],
+        smoothstep(0.0, 1.0, clamp(f - float(i), 0.0, 1.0)));
+  }
+  return col;
+}
+
+vec3 hueRotate(vec3 col, float a) {
+  const mat3 toYIQ = mat3(0.299, 0.596, 0.211,
+                          0.587, -0.274, -0.523,
+                          0.114, -0.322, 0.312);
+  const mat3 toRGB = mat3(1.0, 1.0, 1.0,
+                          0.956, -0.272, -1.106,
+                          0.621, -0.647, 1.703);
+  vec3 yiq = toYIQ * col;
+  float ca = cos(a), sa = sin(a);
+  yiq = vec3(yiq.x, yiq.y * ca - yiq.z * sa, yiq.y * sa + yiq.z * ca);
+  return toRGB * yiq;
+}
+
+vec3 shade(vec2 uv, vec2 p, float t) {
+  vec2 q = p * 1.6;
+  float amp = 0.25 + u_intensity * 0.85;
+  for (float i = 1.0; i < 5.0; i += 1.0) {
+    q.x += amp / i * cos(i * 2.4 * q.y + t * 0.8 + u_seed);
+    q.y += amp / i * cos(i * 1.7 * q.x + t * 0.6);
+  }
+  return palette(0.5 + 0.5 * sin(q.x + q.y));
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+  vec2 screenUv = uv;
+  vec2 p = (gl_FragCoord.xy - 0.5 * u_resolution.xy)
+    / min(u_resolution.x, u_resolution.y);
+  float cursorMask = 0.0;
+
+  if (u_cursorPresence > 0.001) {
+    vec2 cursor = (0.5 * u_mouse * u_resolution.xy)
+      / min(u_resolution.x, u_resolution.y);
+    vec2 cursorDelta = p - cursor;
+    if (u_cursorEffect < 0.5) {
+      p += cursor * u_cursorPresence * u_cursorStrength * 0.55;
+    } else {
+      float cursorDistance = length(cursorDelta);
+      vec2 cursorDirection = cursorDelta / max(cursorDistance, 0.0001);
+      cursorMask = u_cursorPresence
+        * (1.0 - smoothstep(0.0, u_cursorRadius, cursorDistance));
+      if (u_cursorEffect < 1.5) {
+        p -= cursorDirection * cursorMask * u_cursorStrength * 0.24;
+      } else if (u_cursorEffect < 2.5) {
+        float cursorAngle = cursorMask * u_cursorStrength * 2.2;
+        float cc = cos(cursorAngle), cs = sin(cursorAngle);
+        p = cursor + mat2(cc, -cs, cs, cc) * cursorDelta;
+      } else if (u_cursorEffect < 3.5) {
+        float ripple = sin(
+          cursorDistance / max(u_cursorRadius, 0.001) * 18.0 - u_time * 5.0);
+        p -= cursorDirection * ripple * cursorMask * u_cursorStrength * 0.07;
+      }
+    }
+  }
+
+  uv = p * min(u_resolution.x, u_resolution.y) / u_resolution.xy + 0.5;
+  p *= u_scale;
+  if (abs(u_rotate) > 0.0001) {
+    float cr = cos(u_rotate), sr = sin(u_rotate);
+    p = mat2(cr, -sr, sr, cr) * p;
+  }
+  p += u_offset;
+  if (u_drift > 0.0001)
+    p += u_drift * vec2(sin(u_time * 0.31), cos(u_time * 0.23));
+  if (u_warp > 0.0) {
+    p += u_warp * (vec2(
+      fbm(p * u_detail + u_seed),
+      fbm(p * u_detail + vec2(5.2, 1.3))) - 0.5);
+  }
+  vec3 col;
+  if (u_blur > 0.0) {
+    float e = u_blur;
+    float pe = e * u_scale;
+    vec2 uvE = vec2(e) * min(u_resolution.x, u_resolution.y) / u_resolution.xy;
+    col  = shade(uv, p, u_time) * 0.36;
+    col += shade(uv + vec2(uvE.x, 0.0), p + vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv - vec2(uvE.x, 0.0), p - vec2(pe, 0.0), u_time) * 0.16;
+    col += shade(uv + vec2(0.0, uvE.y), p + vec2(0.0, pe), u_time) * 0.16;
+    col += shade(uv - vec2(0.0, uvE.y), p - vec2(0.0, pe), u_time) * 0.16;
+  } else {
+    col = shade(uv, p, u_time);
+  }
+  if (abs(u_contrast - 1.0) > 0.0001)
+    col = (col - 0.5) * u_contrast + 0.5;
+  if (abs(u_saturation - 1.0) > 0.0001) {
+    float luma = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(vec3(luma), col, u_saturation);
+  }
+  if (abs(u_hue) > 0.0001)
+    col = hueRotate(col, u_hue);
+  if (abs(u_brightness) > 0.0001)
+    col += u_brightness;
+  if (u_vignette > 0.0001) {
+    float vd = length(screenUv - 0.5) * 1.41421356;
+    col *= 1.0 - u_vignette * smoothstep(0.35, 1.0, vd);
+  }
+  if (u_cursorPresence > 0.001 && u_cursorEffect > 3.5)
+    col += (vec3(0.18) + col * 0.12) * cursorMask * u_cursorStrength;
+  if (u_grain > 0.0001)
+    col += (grainHash(
+      gl_FragCoord.xy + vec2(u_seed * 17.0, u_seed * 31.0)) - 0.5) * u_grain;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+  `;
+
+  function compile(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(s));
+      return null;
+    }
+    return s;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, vertSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+  if (!vs || !fs) return;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error(gl.getProgramInfoLog(program));
+    return;
+  }
+  gl.useProgram(program);
+
+  const posLoc = gl.getAttribLocation(program, 'a_position');
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+    -1, -1,
+     3, -1,
+    -1,  3
+  ]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const u_colors = gl.getUniformLocation(program, 'u_colors');
+  const u_scene = gl.getUniformLocation(program, 'u_scene');
+  const u_shape = gl.getUniformLocation(program, 'u_shape');
+  const u_surface = gl.getUniformLocation(program, 'u_surface');
+  const u_finish = gl.getUniformLocation(program, 'u_finish');
+  const u_transform = gl.getUniformLocation(program, 'u_transform');
+  const u_space = gl.getUniformLocation(program, 'u_space');
+  const u_cursor = gl.getUniformLocation(program, 'u_cursor');
+
+  gl.uniform3fv(u_colors, new Float32Array([
+    0.008, 0.004, 0.039,
+    0.016, 0.020, 0.180,
+    0.239, 0.173, 0.553,
+    0.569, 0.420, 0.749,
+    0, 0, 0,
+    0, 0, 0,
+    0, 0, 0,
+    0, 0, 0
+  ]));
+  gl.uniform4f(u_shape, 1.26, 0.28, 0.50, 0.00);
+  gl.uniform4f(u_surface, 2.40, 1.11, 0.00, 1.00);
+  gl.uniform4f(u_finish, 0.00, 0.00, 0.000, 0.05);
+  gl.uniform4f(u_transform, 1581.0, 0.00, 0.00, 0.0);
+  gl.uniform4f(u_space, 0.00, 0.00, 0.0, 0.0);
+  gl.uniform4f(u_cursor, 0.0, 2.0, 0.65, 0.46);
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(window.innerWidth * dpr);
+    const h = Math.floor(window.innerHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  let rafId = null;
+  function frame(now) {
+    const t = now / 1000;
+    gl.uniform4f(u_scene, canvas.width, canvas.height, t * 0.76, 4.0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    rafId = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (rafId === null) rafId = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop(); else start();
+  });
+  start();
+})();
+</script>
+
+<script>
+/* =========================================================
+   2. Anti-copy protections
+   These are client-side deterrents (right-click, text
+   selection, copy/cut, drag, and common shortcuts). They
+   reduce casual copying but cannot fully prevent it, since
+   a determined user can always view page source.
+   ========================================================= */
+(function(){
+  const EDITABLE = ['INPUT', 'TEXTAREA'];
+  const isEditable = (t) => t && EDITABLE.includes(t.tagName);
+
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+
+  document.addEventListener('selectstart', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+  document.addEventListener('copy', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+  document.addEventListener('cut', (e) => {
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    const isDevtools = e.key === 'F12' ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key));
+    if (isDevtools) { e.preventDefault(); return; }
+
+    const isCopyLike = (e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'p'].includes(key);
+    if (isCopyLike && !isEditable(e.target)) e.preventDefault();
+  });
+})();
+</script>
+
+<script>
+/* =========================================================
+   3. Quiz app
+   Isolated in its own <script> tag so it always runs even
+   if the shader or anti-copy scripts above fail on a given
+   device or browser.
+   ========================================================= */
+(function(){
+  const QUESTIONS = [
+    {
+      q: "Apa tujuan utama teks argumentasi?",
+      options: [
+        "Menceritakan sebuah peristiwa secara kronologis",
+        "Meyakinkan pembaca terhadap suatu pendapat dengan bukti dan alasan yang logis",
+        "Menjelaskan langkah-langkah melakukan sesuatu",
+        "Menggambarkan suatu objek secara rinci"
+      ],
+      correct: 1,
+      explain: "Teks argumentasi bertujuan meyakinkan pembaca akan kebenaran suatu pendapat dengan didukung data, fakta, dan alasan logis — bukan sekadar bercerita, menjelaskan prosedur, atau mendeskripsikan objek."
+    },
+    {
+      q: "Struktur teks argumentasi yang tepat adalah...",
+      options: [
+        "Orientasi – Komplikasi – Resolusi",
+        "Pernyataan pendapat (tesis) – Argumentasi – Penegasan ulang pendapat",
+        "Pembukaan – Isi – Penutup tanpa argumen",
+        "Abstrak – Orientasi – Krisis – Reaksi – Koda"
+      ],
+      correct: 1,
+      explain: "Struktur baku teks argumentasi terdiri atas tiga bagian: tesis (pernyataan pendapat awal), rangkaian argumen (bukti dan alasan pendukung), dan penegasan ulang pendapat sebagai penutup."
+    },
+    {
+      q: "\u201cSampah plastik perlu segera dikurangi karena mencemari lingkungan dalam waktu ratusan tahun.\u201d Kalimat tersebut termasuk bagian struktur...",
+      options: [
+        "Penegasan ulang pendapat",
+        "Argumentasi",
+        "Tesis (pernyataan pendapat)",
+        "Judul"
+      ],
+      correct: 2,
+      explain: "Kalimat ini memuat pendapat awal penulis sebelum bukti-bukti dipaparkan, sehingga tergolong tesis, bukan argumentasi (berisi bukti pendukung) atau penegasan ulang (muncul di akhir teks)."
+    },
+    {
+      q: "Perbedaan mendasar antara tesis dan argumentasi dalam teks argumentasi adalah...",
+      options: [
+        "Tesis berisi bukti data, argumentasi berisi pendapat awal",
+        "Tesis adalah pendapat atau gagasan awal penulis, sedangkan argumentasi adalah alasan, bukti, atau data yang memperkuat tesis tersebut",
+        "Tesis dan argumentasi adalah dua istilah yang sama persis tanpa perbedaan",
+        "Tesis selalu ditulis di akhir teks, argumentasi selalu di awal"
+      ],
+      correct: 1,
+      explain: "Tesis adalah klaim atau pendapat awal yang diajukan penulis, sedangkan argumentasi adalah rangkaian bukti, data, atau alasan logis yang mendukung dan memperkuat tesis itu. Dua bagian ini sering tertukar, padahal fungsinya berbeda."
+    },
+    {
+      q: "Konjungsi berikut lazim menunjukkan hubungan sebab-akibat, kecuali...",
+      options: ["karena", "sehingga", "walaupun", "akibatnya"],
+      correct: 2,
+      explain: "\u201cKarena\u201d, \u201csehingga\u201d, dan \u201cakibatnya\u201d menyatakan hubungan sebab-akibat, sedangkan \u201cwalaupun\u201d adalah konjungsi konsesif yang menyatakan pertentangan, bukan sebab-akibat."
+    },
+    {
+      q: "Kalimat \u201cMenurut penelitian yang dilakukan LIPI, suhu bumi meningkat 1,1\u00b0C sejak era pra-industri\u201d merupakan contoh penggunaan...",
+      options: [
+        "Kata kerja mental",
+        "Rujukan pada sumber terpercaya untuk memperkuat argumen",
+        "Kalimat retoris",
+        "Majas personifikasi"
+      ],
+      correct: 1,
+      explain: "Frasa \u201cmenurut penelitian... LIPI\u201d menunjukkan rujukan pada sumber terpercaya, ciri kebahasaan teks argumentasi yang dipakai penulis untuk memperkuat kredibilitas argumennya."
+    },
+    {
+      q: "Contoh kata kerja mental yang sering muncul dalam teks argumentasi adalah...",
+      options: [
+        "berlari, melompat, menari",
+        "menyimpulkan, berpendapat, memperkirakan",
+        "meja, kursi, lemari",
+        "cepat, lambat, tinggi"
+      ],
+      correct: 1,
+      explain: "Kata kerja mental menggambarkan aktivitas berpikir atau merasakan, seperti menyimpulkan, berpendapat, dan memperkirakan, yang lazim dipakai penulis argumentasi untuk menyampaikan proses penalarannya."
+    },
+    {
+      q: "Pola pengembangan paragraf argumentasi yang memaparkan sebuah peristiwa lalu diikuti dampaknya disebut pola...",
+      options: ["Analogi", "Generalisasi", "Sebab-akibat", "Perbandingan"],
+      correct: 2,
+      explain: "Pola sebab-akibat memaparkan suatu sebab atau peristiwa yang kemudian diikuti akibat atau dampaknya, berbeda dengan analogi (perbandingan dua hal yang mirip) atau generalisasi (kesimpulan umum dari data khusus)."
+    },
+    {
+      q: "Pola pengembangan yang menarik kesimpulan umum berdasarkan beberapa data atau contoh khusus disebut pola...",
+      options: ["Sebab-akibat", "Generalisasi", "Akibat-sebab", "Deskripsi"],
+      correct: 1,
+      explain: "Generalisasi adalah pola penalaran yang menyimpulkan hal umum dari sejumlah data atau contoh khusus yang telah dipaparkan sebelumnya."
+    },
+    {
+      q: "\u201cBelajar sambil mendengarkan musik itu seperti mengendarai mobil sambil menutup satu mata — masih bisa jalan, tetapi risikonya jauh lebih besar.\u201d Kutipan ini menggunakan pola pengembangan...",
+      options: ["Sebab-akibat", "Analogi", "Generalisasi", "Contoh"],
+      correct: 1,
+      explain: "Kutipan ini membandingkan dua hal berbeda yang memiliki kemiripan sifat untuk memperkuat argumen, ciri khas pola analogi."
+    },
+    {
+      q: "Bagian penegasan ulang pendapat dalam teks argumentasi berfungsi untuk...",
+      options: [
+        "Memperkenalkan topik baru yang belum dibahas",
+        "Menegaskan kembali pendapat awal setelah didukung argumen-argumen yang telah dipaparkan",
+        "Menyampaikan data pertama kali kepada pembaca",
+        "Menceritakan latar belakang penulis"
+      ],
+      correct: 1,
+      explain: "Penegasan ulang pendapat menutup teks dengan menegaskan kembali tesis yang telah dibuktikan kebenarannya melalui argumen-argumen sebelumnya, bukan memperkenalkan topik atau data baru."
+    },
+    {
+      q: "Pernyataan manakah yang termasuk fakta, bukan opini, sehingga tepat digunakan sebagai bukti dalam argumentasi?",
+      options: [
+        "Menurut saya, belajar di pagi hari lebih menyenangkan",
+        "Sekolah ini tampaknya cukup nyaman untuk belajar",
+        "Berdasarkan data BPS tahun 2023, angka putus sekolah di Indonesia mencapai 0,13 persen",
+        "Rasanya belajar bahasa Indonesia itu sulit"
+      ],
+      correct: 2,
+      explain: "Pilihan ini memuat data konkret dari lembaga resmi yang dapat diverifikasi sehingga tergolong fakta, sedangkan pilihan lain memuat kata subjektif seperti \u201cmenurut saya\u201d, \u201ctampaknya\u201d, dan \u201crasanya\u201d yang menandakan opini."
+    },
+    {
+      q: "Manakah ciri umum teks argumentasi berikut yang benar?",
+      options: [
+        "Bersifat naratif dan kronologis",
+        "Berisi pendapat yang didukung fakta, data, dan alasan logis secara objektif",
+        "Hanya berisi imajinasi penulis tanpa data",
+        "Ditulis semata untuk menghibur pembaca"
+      ],
+      correct: 1,
+      explain: "Teks argumentasi bercirikan pendapat yang disertai fakta, data, dan alasan logis, disampaikan secara objektif agar meyakinkan pembaca, bukan bersifat naratif, imajinatif, atau sekadar menghibur."
+    },
+    {
+      q: "Konjungsi antarkalimat yang tepat untuk menghubungkan dua kalimat yang menunjukkan simpulan adalah...",
+      options: ["Selain itu", "Dengan demikian", "Sebaliknya", "Meskipun demikian"],
+      correct: 1,
+      explain: "\u201cDengan demikian\u201d dipakai untuk menyimpulkan atau menegaskan pernyataan sebelumnya, sedangkan \u201cselain itu\u201d menambahkan informasi, dan \u201csebaliknya\u201d serta \u201cmeskipun demikian\u201d menyatakan pertentangan."
+    },
+    {
+      q: "Kalimat \u201cPemerintah sebaiknya segera menaikkan anggaran pendidikan agar kualitas sumber daya manusia meningkat\u201d termasuk kalimat...",
+      options: ["Deskriptif", "Naratif", "Persuasif", "Interogatif"],
+      correct: 2,
+      explain: "Kalimat ini mengajak atau menganjurkan tindakan tertentu (\u201csebaiknya segera menaikkan\u201d), sehingga tergolong kalimat persuasif yang lazim ditemukan dalam teks argumentasi untuk memengaruhi pembaca."
+    },
+    {
+      q: "\u201cSejak kenaikan harga BBM, jumlah pengguna transportasi umum meningkat 20 persen.\u201d Data statistik semacam ini berfungsi sebagai...",
+      options: ["Tesis", "Bukti pendukung yang memperkuat argumen", "Penegasan ulang", "Judul teks"],
+      correct: 1,
+      explain: "Data statistik atau angka konkret berfungsi sebagai bukti pendukung (evidence) yang memperkuat argumen penulis, bukan sebagai tesis maupun penegasan ulang."
+    },
+    {
+      q: "Manakah pernyataan yang tergolong argumen lemah karena tidak didukung bukti?",
+      options: [
+        "\u201cMenurut survei Litbang Kompas, 68% responden setuju kebijakan ini.\u201d",
+        "\u201cSaya rasa kebijakan ini pasti buruk karena saya tidak menyukainya.\u201d",
+        "\u201cData Kemendikbud menunjukkan penurunan angka putus sekolah sebesar 5%.\u201d",
+        "\u201cBerdasarkan laporan WHO, kualitas udara di kota tersebut menurun.\u201d"
+      ],
+      correct: 1,
+      explain: "Pilihan ini hanya berlandaskan perasaan pribadi (\u201csaya rasa\u201d, \u201csaya tidak menyukainya\u201d) tanpa data atau bukti objektif, sehingga tergolong argumen lemah, berbeda dari pilihan lain yang merujuk pada sumber data yang jelas."
+    },
+    {
+      q: "Pola pengembangan yang memaparkan beberapa contoh konkret untuk memperkuat pendapat umum disebut pola...",
+      options: ["Pola contoh/ilustrasi", "Pola sebab-akibat", "Pola akibat-sebab", "Pola perbandingan"],
+      correct: 0,
+      explain: "Pola contoh atau ilustrasi memperkuat pendapat umum dengan memaparkan beberapa contoh konkret, berbeda dengan pola sebab-akibat yang menekankan hubungan kausalitas peristiwa."
+    },
+    {
+      q: "Kalimat \u201cKarena minim pengawasan, banyak remaja mengakses konten yang tidak sesuai usia, sehingga diperlukan literasi digital sejak dini\u201d menunjukkan pola pengembangan...",
+      options: ["Analogi", "Sebab-akibat", "Generalisasi", "Definisi"],
+      correct: 1,
+      explain: "Kalimat ini memaparkan sebab (minim pengawasan) yang menimbulkan akibat (remaja mengakses konten tak sesuai usia), ditandai konjungsi \u201ckarena\u201d dan \u201csehingga\u201d, ciri khas pola sebab-akibat."
+    },
+    {
+      q: "Tujuan utama penulis mencantumkan kutipan pendapat ahli dalam teks argumentasi adalah...",
+      options: [
+        "Memperpanjang teks agar terlihat lebih lengkap",
+        "Meningkatkan kredibilitas dan objektivitas argumen yang disampaikan",
+        "Menggantikan kesimpulan penulis sepenuhnya",
+        "Menunjukkan bahwa penulis tidak memiliki pendapat sendiri"
+      ],
+      correct: 1,
+      explain: "Kutipan pendapat ahli digunakan untuk meningkatkan kredibilitas dan objektivitas argumen serta memperkuat pendapat penulis, bukan sekadar memperpanjang teks atau menggantikan pendapat penulis."
+    }
+  ];
+
+  const el = (id) => document.getElementById(id);
+  const screens = {
+    start: el('screen-start'),
+    quiz: el('screen-quiz'),
+    essay: el('screen-essay'),
+    result: el('screen-result'),
+    teacherGate: el('screen-teacher-gate'),
+    teacherDash: el('screen-teacher-dash')
+  };
+  const TEACHER_CODE = 'guru123';
+  const MIN_ESSAY_WORDS = 40;
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+    el('card').style.animation = 'none';
+    void el('card').offsetWidth;
+    el('card').style.animation = '';
+  }
+
+  let state = { name: '', kelas: '', current: 0, answers: [], essayText: '' };
+
+  /* ---- start screen ---- */
+  function handleStartSubmit(){
+    const name = el('input-name').value.trim();
+    const kelas = el('input-class').value.trim() || 'XI';
+    if (!name) {
+      el('start-error').textContent = 'Isi namamu dulu, ya.';
+      return;
+    }
+    el('start-error').textContent = '';
+    state = { name, kelas, current: 0, answers: new Array(QUESTIONS.length).fill(null), essayText: '' };
+    renderQuestion();
+    showScreen('quiz');
+  }
+  el('btn-start-submit').addEventListener('click', handleStartSubmit);
+  el('input-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el('input-class').focus(); } });
+  el('input-class').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleStartSubmit(); } });
+
+  /* ---- quiz screen ---- */
+  function renderQuestion() {
+    const i = state.current;
+    const q = QUESTIONS[i];
+    el('quiz-count').textContent = `Soal ${i+1} dari ${QUESTIONS.length}`;
+    el('progress-fill').style.width = (i / QUESTIONS.length * 100) + '%';
+    el('question-text').textContent = q.q;
+
+    const list = el('options-list');
+    list.innerHTML = '';
+    const letters = ['A','B','C','D'];
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (state.answers[i] === idx ? ' selected' : '');
+      btn.innerHTML = `<span class="badge">${letters[idx]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => {
+        state.answers[i] = idx;
+        renderQuestion();
+      });
+      list.appendChild(btn);
+    });
+
+    const nextBtn = el('btn-next');
+    nextBtn.disabled = state.answers[i] === null;
+    nextBtn.textContent = (i === QUESTIONS.length - 1) ? 'Lanjut ke Esai →' : 'Lanjut →';
+  }
+
+  el('btn-next').addEventListener('click', () => {
+    if (state.current < QUESTIONS.length - 1) {
+      state.current++;
+      renderQuestion();
+    } else {
+      el('essay-input').value = state.essayText || '';
+      el('essay-count').textContent = countWords(el('essay-input').value) + ' kata';
+      el('essay-error').textContent = '';
+      showScreen('essay');
+    }
+  });
+
+  /* ---- essay screen ---- */
+  function countWords(text) {
+    const t = text.trim();
+    return t.length === 0 ? 0 : t.split(/\s+/).length;
+  }
+
+  el('essay-input').addEventListener('input', () => {
+    el('essay-count').textContent = countWords(el('essay-input').value) + ' kata';
+    el('essay-error').textContent = '';
+  });
+
+  el('btn-submit-essay').addEventListener('click', () => {
+    const text = el('essay-input').value.trim();
+    const words = countWords(text);
+    if (words < MIN_ESSAY_WORDS) {
+      el('essay-error').textContent = `Tulis minimal ${MIN_ESSAY_WORDS} kata dulu (saat ini ${words} kata).`;
+      return;
+    }
+    state.essayText = text;
+    finishQuiz();
+  });
+
+  /* ---- result screen ---- */
+  async function finishQuiz() {
+    let correctCount = 0;
+    QUESTIONS.forEach((q, i) => { if (state.answers[i] === q.correct) correctCount++; });
+    const score = Math.round((correctCount / QUESTIONS.length) * 100);
+
+    renderReview(correctCount);
+    animateScore(score);
+    renderPredicate(score, correctCount);
+
+    const entry = { name: state.name, kelas: state.kelas, score, essay: state.essayText || '', ts: Date.now() };
+    const log = await submitAndFetchLog(entry);
+    renderStats(log, entry);
+
+    el('essay-recap').textContent = state.essayText || '(Tidak ada esai)';
+
+    showScreen('result');
+  }
+
+  function renderPredicate(score) {
+    let label;
+    if (score >= 85) label = 'Sangat Baik';
+    else if (score >= 70) label = 'Baik';
+    else if (score >= 55) label = 'Cukup';
+    else label = 'Perlu Latihan Lagi';
+    el('score-predicate').textContent = label;
+    el('score-sub').textContent = `${state.name} · Kelas ${state.kelas}`;
+  }
+
+  function animateScore(target) {
+    const numEl = el('score-num');
+    const start = performance.now();
+    const dur = 900;
+    function step(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      numEl.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function renderReview(correctCount) {
+    const wrap = el('review-list');
+    wrap.innerHTML = '';
+    const letters = ['A','B','C','D'];
+    QUESTIONS.forEach((q, i) => {
+      const userIdx = state.answers[i];
+      const isCorrect = userIdx === q.correct;
+      const item = document.createElement('div');
+      item.className = 'review-item ' + (isCorrect ? 'correct' : 'incorrect');
+
+      const userLine = document.createElement('p');
+      userLine.className = 'review-ans ' + (isCorrect ? 'your-correct' : 'your-wrong');
+      userLine.innerHTML = `<span class="tag">${isCorrect ? '✓ Jawabanmu benar:' : '✗ Jawabanmu:'}</span> ${letters[userIdx]}. ${q.options[userIdx]}`;
+
+      item.innerHTML = `<p class="review-q"><span class="qi">${i+1}.</span>${q.q}</p>`;
+      item.appendChild(userLine);
+
+      if (!isCorrect) {
+        const correctLine = document.createElement('p');
+        correctLine.className = 'review-ans correct-answer';
+        correctLine.innerHTML = `<span class="tag">✓ Jawaban benar:</span> ${letters[q.correct]}. ${q.options[q.correct]}`;
+        item.appendChild(correctLine);
+      }
+
+      const explain = document.createElement('p');
+      explain.className = 'review-explain';
+      explain.textContent = q.explain;
+      item.appendChild(explain);
+
+      wrap.appendChild(item);
+    });
+  }
+
+  async function submitAndFetchLog(entry) {
+    if (typeof window.storage === 'undefined') return null;
+    try {
+      let log = [];
+      try {
+        const res = await window.storage.get('argsoal-log', true);
+        if (res && res.value) log = JSON.parse(res.value);
+      } catch (e) { log = []; }
+      log.push(entry);
+      if (log.length > 200) log = log.slice(log.length - 200);
+      await window.storage.set('argsoal-log', JSON.stringify(log), true);
+      return log;
+    } catch (e) {
+      console.error('Gagal menyimpan skor:', e);
+      return null;
+    }
+  }
+
+  function renderStats(log, ownEntry) {
+    const recentWrap = el('recent-wrap');
+    if (!log) {
+      el('stat-average').textContent = '—';
+      el('stat-count').textContent = '—';
+      recentWrap.style.display = 'none';
+      return;
+    }
+    recentWrap.style.display = '';
+    const avg = log.reduce((sum, e) => sum + e.score, 0) / log.length;
+    el('stat-average').textContent = avg.toFixed(1);
+    el('stat-count').textContent = log.length;
+
+    const recentList = el('recent-list');
+    recentList.innerHTML = '';
+    log.slice(-5).reverse().forEach(e => {
+      const li = document.createElement('li');
+      const isYou = e === ownEntry;
+      li.innerHTML = `<span class="nm">${escapeHtml(e.name)}${isYou ? ' (kamu)' : ''} · ${escapeHtml(e.kelas)}</span><span class="sc">${e.score}</span>`;
+      recentList.appendChild(li);
+    });
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  el('btn-restart').addEventListener('click', () => {
+    el('input-name').value = '';
+    el('input-class').value = '';
+    el('start-error').textContent = '';
+    el('essay-input').value = '';
+    el('essay-count').textContent = '0 kata';
+    el('essay-error').textContent = '';
+    showScreen('start');
+  });
+
+  /* ---- teacher dashboard ---- */
+  let dashLog = [];
+
+  el('btn-teacher-link').addEventListener('click', () => {
+    el('input-teacher-code').value = '';
+    el('teacher-gate-error').textContent = '';
+    showScreen('teacherGate');
+  });
+
+  el('btn-teacher-back').addEventListener('click', () => showScreen('start'));
+  el('btn-dash-back').addEventListener('click', () => showScreen('start'));
+
+  async function handleTeacherSubmit(){
+    const code = el('input-teacher-code').value.trim();
+    if (code !== TEACHER_CODE) {
+      el('teacher-gate-error').textContent = 'Kode akses salah. Coba lagi.';
+      return;
+    }
+    el('teacher-gate-error').textContent = '';
+    showScreen('teacherDash');
+    await loadDashboard();
+  }
+  el('btn-teacher-submit').addEventListener('click', handleTeacherSubmit);
+  el('input-teacher-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleTeacherSubmit(); } });
+
+  el('btn-dash-refresh').addEventListener('click', loadDashboard);
+  el('dash-filter-kelas').addEventListener('change', renderDashboard);
+  el('dash-sort').addEventListener('change', renderDashboard);
+
+  async function loadDashboard() {
+    el('dash-tbody').innerHTML = '<tr><td colspan="6">Memuat data...</td></tr>';
+    if (typeof window.storage === 'undefined') {
+      dashLog = [];
+      el('dash-tbody').innerHTML = '';
+      el('dash-empty').style.display = 'block';
+      el('dash-empty').textContent = 'Penyimpanan tidak tersedia di lingkungan ini.';
+      return;
+    }
+    try {
+      const res = await window.storage.get('argsoal-log', true);
+      dashLog = (res && res.value) ? JSON.parse(res.value) : [];
+    } catch (e) {
+      dashLog = [];
+    }
+    renderDashboard();
+  }
+
+  function renderDashboard() {
+    const kelasSelect = el('dash-filter-kelas');
+    const currentKelasVal = kelasSelect.value;
+    const uniqueKelas = Array.from(new Set(dashLog.map(e => e.kelas))).sort();
+    kelasSelect.innerHTML = '<option value="">Semua kelas</option>' +
+      uniqueKelas.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+    kelasSelect.value = uniqueKelas.includes(currentKelasVal) ? currentKelasVal : '';
+
+    let rows = dashLog.slice();
+    if (kelasSelect.value) rows = rows.filter(e => e.kelas === kelasSelect.value);
+
+    const sortMode = el('dash-sort').value;
+    rows.sort((a, b) => {
+      if (sortMode === 'score-desc') return b.score - a.score;
+      if (sortMode === 'score-asc') return a.score - b.score;
+      if (sortMode === 'name-asc') return a.name.localeCompare(b.name, 'id');
+      if (sortMode === 'time-desc') return b.ts - a.ts;
+      return 0;
+    });
+
+    const tbody = el('dash-tbody');
+    tbody.innerHTML = '';
+    el('dash-empty').style.display = rows.length === 0 ? 'block' : 'none';
+    el('dash-empty').textContent = 'Belum ada siswa yang mengerjakan latihan ini.';
+
+    rows.forEach(e => {
+      const tr = document.createElement('tr');
+      const time = new Date(e.ts);
+      const timeStr = isNaN(time) ? '—' : time.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const essayText = (e.essay || '').trim();
+      tr.innerHTML = `
+        <td>${escapeHtml(e.name)}</td>
+        <td>${escapeHtml(e.kelas)}</td>
+        <td class="score-cell">${e.score}</td>
+        <td class="predicate-cell">${predicateFor(e.score)}</td>
+        <td>${timeStr}</td>
+        <td>${essayText ? '<button type="button" class="essay-toggle-btn">Lihat</button>' : '<span style="color:var(--ink-muted); font-size:12px;">—</span>'}</td>
+      `;
+      tbody.appendChild(tr);
+
+      if (essayText) {
+        const essayRow = document.createElement('tr');
+        essayRow.className = 'dash-essay-row';
+        essayRow.style.display = 'none';
+        const td = document.createElement('td');
+        td.colSpan = 6;
+        td.textContent = essayText;
+        essayRow.appendChild(td);
+        tbody.appendChild(essayRow);
+
+        const toggleBtn = tr.querySelector('.essay-toggle-btn');
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = essayRow.style.display === 'none';
+          essayRow.style.display = isHidden ? 'table-row' : 'none';
+          toggleBtn.textContent = isHidden ? 'Tutup' : 'Lihat';
+        });
+      }
+    });
+
+    const all = dashLog;
+    if (all.length > 0) {
+      const avg = all.reduce((s, e) => s + e.score, 0) / all.length;
+      el('dash-average').textContent = avg.toFixed(1);
+    } else {
+      el('dash-average').textContent = '—';
+    }
+    el('dash-unique').textContent = new Set(all.map(e => e.name.trim().toLowerCase() + '|' + e.kelas.trim().toLowerCase())).size || '—';
+    el('dash-count').textContent = all.length || '—';
+  }
+
+  function predicateFor(score) {
+    if (score >= 85) return 'Sangat Baik';
+    if (score >= 70) return 'Baik';
+    if (score >= 55) return 'Cukup';
+    return 'Perlu Latihan Lagi';
+  }
+
+})();
+</script>
+</body>
+</html>
